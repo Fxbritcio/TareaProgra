@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flutter Dark — Ejercicios Interactivos</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0D0D0F;
+      --surface: #161619;
+      --surface2: #1E1E22;
+      --surface3: #252529;
+      --border: #2A2A2F;
+      --border2: #353540;
+      --flutter-blue: #54C5F8;
+      --flutter-blue-dim: #1A3A4A;
+      --dart-orange: #FF8A00;
+      --dart-orange-dim: #3A2200;
+      --accent-green: #4ADE80;
+      --accent-green-dim: #0F2D1A;
+      --accent-purple: #A78BFA;
+      --accent-purple-dim: #1E1535;
+      --accent-red: #F87171;
+      --accent-red-dim: #2D1111;
+      --text-primary: #EEEEF0;
+      --text-secondary: #8888A0;
+      --text-muted: #55555F;
+      --code-bg: #0A0A0C;
+      --highlight: #54C5F820;
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+ 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+    }
+ 
+    /* ── HEADER ── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 36px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+ 
+    .flutter-logo {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+ 
+    header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--flutter-blue);
+      letter-spacing: -0.3px;
+    }
+ 
+    header span {
+      font-size: 13px;
+      color: var(--text-secondary);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3px 10px;
+    }
+ 
+    .breadcrumb {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+ 
+    .breadcrumb span { color: var(--text-secondary); }
+ 
+    /* ── NAV PILLS ── */
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 36px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+ 
+    nav button {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+ 
+    nav button:hover { color: var(--text-primary); }
+ 
+    nav button.active {
+      color: var(--flutter-blue);
+      border-bottom-color: var(--flutter-blue);
+    }
+ 
+    .num-badge {
+      width: 20px;
+      height: 20px;
+      background: var(--flutter-blue-dim);
+      color: var(--flutter-blue);
+      border-radius: 50%;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+ 
+    nav button.active .num-badge {
+      background: var(--flutter-blue);
+      color: var(--bg);
+    }
+ 
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 36px;
+    }
+ 
+    .exercise-panel { display: none; }
+    .exercise-panel.active { display: block; }
+ 
+    /* ── EXERCISE CARD ── */
+    .ex-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+ 
+    .ex-number {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--flutter-blue-dim), transparent);
+      border: 1px solid var(--flutter-blue);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--flutter-blue);
+      flex-shrink: 0;
+    }
+ 
+    .ex-title { font-size: 22px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+    .ex-subtitle { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+ 
+    /* ── TWO COLUMN ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+ 
+    @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
+ 
+    /* ── ANSWER BLOCK ── */
+    .answer-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+ 
+    .block-header {
+      padding: 12px 18px;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+ 
+    .block-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+ 
+    .dot-blue  { background: var(--flutter-blue); }
+    .dot-orange{ background: var(--dart-orange); }
+    .dot-green { background: var(--accent-green); }
+    .dot-purple{ background: var(--accent-purple); }
+    .dot-red   { background: var(--accent-red); }
+ 
+    .block-body { padding: 18px; }
+ 
+    .block-body p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+ 
+    .block-body p:last-child { margin-bottom: 0; }
+ 
+    .block-body strong { color: var(--text-primary); font-weight: 600; }
+ 
+    /* ── CODE BLOCK ── */
+    .code-wrap {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+ 
+    .code-bar {
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+ 
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .d1 { background: #FF5F57; }
+    .d2 { background: #FEBC2E; }
+    .d3 { background: #28C840; }
+ 
+    .filename {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+ 
+    .copy-btn {
+      margin-left: auto;
+      background: var(--surface3);
+      border: 1px solid var(--border2);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-size: 11px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+ 
+    .copy-btn:hover { color: var(--text-primary); border-color: var(--flutter-blue); }
+    .copy-btn.copied { color: var(--accent-green); border-color: var(--accent-green); }
+ 
+    pre {
+      padding: 18px 20px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #CDD6F4;
+    }
+ 
+    /* Dart Syntax Highlighting */
+    .k  { color: #CBA6F7; } /* keyword */
+    .t  { color: #89DCEB; } /* type */
+    .s  { color: #A6E3A1; } /* string */
+    .n  { color: #F38BA8; } /* function/name */
+    .c  { color: #6C7086; font-style: italic; } /* comment */
+    .num{ color: #FAB387; } /* number */
+    .w  { color: #F9E2AF; } /* widget */
+    .p  { color: #CDD6F4; } /* punctuation */
+    .cmd{ color: #A6E3A1; } /* terminal command */
+ 
+    /* ── PILLS / TAGS ── */
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 2px;
+    }
+ 
+    .pill-blue   { background: var(--flutter-blue-dim); color: var(--flutter-blue); border: 1px solid var(--flutter-blue); }
+    .pill-orange { background: var(--dart-orange-dim); color: var(--dart-orange); border: 1px solid var(--dart-orange); }
+    .pill-green  { background: var(--accent-green-dim); color: var(--accent-green); border: 1px solid var(--accent-green); }
+    .pill-purple { background: var(--accent-purple-dim); color: var(--accent-purple); border: 1px solid var(--accent-purple); }
+    .pill-red    { background: var(--accent-red-dim); color: var(--accent-red); border: 1px solid var(--accent-red); }
+ 
+    /* ── COMPARISON TABLE ── */
+    .cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+ 
+    .cmp-table th {
+      background: var(--surface2);
+      color: var(--text-secondary);
+      font-weight: 600;
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+ 
+    .cmp-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+ 
+    .cmp-table tr:last-child td { border-bottom: none; }
+    .cmp-table tr:hover td { background: var(--surface2); }
+ 
+    .cmp-table .td-var  { color: var(--flutter-blue); font-family: 'JetBrains Mono', monospace; }
+    .cmp-table .td-type { color: var(--dart-orange); font-family: 'JetBrains Mono', monospace; }
+    .cmp-table .td-why  { color: var(--text-primary); }
+ 
+    /* ── ALERT BOXES ── */
+    .alert {
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      border-left: 3px solid;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+ 
+    .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .alert-content strong { display: block; margin-bottom: 3px; font-size: 13px; }
+    .alert-content { color: var(--text-secondary); }
+ 
+    .alert-danger { background: var(--accent-red-dim); border-color: var(--accent-red); }
+    .alert-danger .alert-icon, .alert-danger strong { color: var(--accent-red); }
+ 
+    .alert-info { background: var(--flutter-blue-dim); border-color: var(--flutter-blue); }
+    .alert-info .alert-icon, .alert-info strong { color: var(--flutter-blue); }
+ 
+    .alert-success { background: var(--accent-green-dim); border-color: var(--accent-green); }
+    .alert-success .alert-icon, .alert-success strong { color: var(--accent-green); }
+ 
+    .alert-warn { background: var(--dart-orange-dim); border-color: var(--dart-orange); }
+    .alert-warn .alert-icon, .alert-warn strong { color: var(--dart-orange); }
+ 
+    /* ── WIDGET TREE ── */
+    .tree {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.9;
+      padding: 16px 20px;
+      color: var(--text-secondary);
+    }
+ 
+    .tree-node { display: flex; align-items: center; gap: 8px; }
+    .tree-node .icon { font-size: 16px; }
+    .tree-node .label { color: var(--flutter-blue); font-weight: 600; }
+    .tree-node .label2 { color: var(--dart-orange); }
+    .tree-node .label3 { color: var(--accent-green); }
+    .tree-node .prop { color: var(--text-muted); font-size: 12px; }
+ 
+    .tree-indent { padding-left: 20px; border-left: 1px dashed var(--border2); margin-left: 8px; }
+ 
+    /* ── STEP INDICATOR ── */
+    .steps {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+ 
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+ 
+    .step:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+    .step:last-child  { border-radius: 0 var(--radius) var(--radius) 0; }
+    .step + .step     { border-left: none; }
+ 
+    .step-num {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--surface3);
+      border: 1px solid var(--border2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: var(--text-muted);
+    }
+ 
+    .step.done .step-num { background: var(--accent-green); border-color: var(--accent-green); color: var(--bg); }
+    .step-label { font-size: 12px; color: var(--text-secondary); }
+    .step.done .step-label { color: var(--accent-green); }
+ 
+    /* ── TERMINAL ── */
+    .terminal {
+      background: #050507;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+ 
+    .terminal-bar {
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+ 
+    .terminal-bar span { font-size: 12px; color: var(--text-muted); }
+ 
+    .terminal pre {
+      padding: 16px 20px;
+      color: #B4E4B4;
+    }
+ 
+    .t-prompt { color: #6C7086; }
+    .t-cmd    { color: #A6E3A1; }
+    .t-out    { color: var(--text-muted); }
+    .t-ok     { color: var(--accent-green); }
+    .t-err    { color: var(--accent-red); }
+ 
+    /* ── SECTION DIVIDER ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 28px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+ 
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+ 
+    /* ── FLUTTER PHONE MOCKUP ── */
+    .phone-mockup {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+ 
+    .phone-appbar {
+      background: #1565C0;
+      padding: 14px 16px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+ 
+    .phone-appbar span {
+      color: white;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+ 
+    .phone-body { padding: 16px; }
+    .phone-body p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+ 
+    /* ── SCAFFOLD DIAGRAM ── */
+    .scaffold-box {
+      border: 2px dashed var(--border2);
+      border-radius: var(--radius);
+      padding: 4px;
+      margin-bottom: 8px;
+      position: relative;
+    }
+ 
+    .scaffold-label {
+      position: absolute;
+      top: -10px;
+      left: 10px;
+      background: var(--bg);
+      padding: 0 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+ 
+    .scaffold-appbar {
+      background: #1565C0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+ 
+    .scaffold-appbar span { color: white; font-size: 14px; font-weight: 600; }
+ 
+    .scaffold-body {
+      background: var(--surface3);
+      border-radius: 6px;
+      padding: 16px;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+ 
+<!-- HEADER -->
+<header>
+  <svg class="flutter-logo" viewBox="0 0 100 125" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="50,5 95,50 50,95 5,50" fill="#54C5F8" opacity="0.15"/>
+    <polygon points="20,30 80,30 50,60" fill="#54C5F8"/>
+    <polygon points="20,70 60,30 80,50" fill="#01579B"/>
+    <polygon points="60,70 80,50 80,70" fill="#29B6F6"/>
+  </svg>
+  <h1>Flutter — Fundamentos</h1>
+  <span>Dark Mode · Dart</span>
+  <div class="breadcrumb">
+    <span>Angular</span> → <span>Spring Boot</span> → <span style="color:var(--flutter-blue)">Flutter</span>
+  </div>
+</header>
+ 
+<!-- NAV -->
+<nav>
+  <button class="active" onclick="show(0,this)">
+    <span class="num-badge">1</span> Crear proyecto
+  </button>
+  <button onclick="show(1,this)">
+    <span class="num-badge">2</span> Tipos de datos
+  </button>
+  <button onclick="show(2,this)">
+    <span class="num-badge">3</span> main()
+  </button>
+  <button onclick="show(3,this)">
+    <span class="num-badge">4</span> runApp()
+  </button>
+  <button onclick="show(4,this)">
+    <span class="num-badge">5</span> Scaffold
+  </button>
+</nav>
+ 
+<div class="container">
+ 
+  <!-- ═══ EJERCICIO 1 ═══ -->
+  <div class="exercise-panel active" id="ex0">
+    <div class="ex-header">
+      <div class="ex-number">1</div>
+      <div>
+        <div class="ex-title">Crear un nuevo proyecto Flutter</div>
+        <div class="ex-subtitle">
+          Un estudiante quiere crear <strong style="color:var(--flutter-blue)">mi_app_universitaria</strong>. 
+          ¿Qué comando usar y qué archivo contiene el punto de entrada principal?
+        </div>
+      </div>
+    </div>
+ 
+    <div class="steps">
+      <div class="step done"><div class="step-num">✓</div><div class="step-label">Flutter SDK instalado</div></div>
+      <div class="step done"><div class="step-num">✓</div><div class="step-label">Terminal abierta</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-label">Ejecutar comando</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-label">Explorar archivos</div></div>
+    </div>
+ 
+    <div class="section-label">Respuesta — Comando</div>
+ 
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dots"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div>
+        <span>Terminal</span>
+      </div>
+      <pre><span class="t-prompt">$ </span><span class="t-cmd">flutter create mi_app_universitaria</span>
+ 
+<span class="t-out">Creating project mi_app_universitaria...
+  android/build.gradle (written)
+  android/app/src/main/...
+  ios/Runner.xcodeproj/...
+  <span class="t-ok">lib/main.dart (written)</span>  ← punto de entrada
+  pubspec.yaml (written)
+  test/widget_test.dart (written)
+</span>
+<span class="t-ok">✓ Project 'mi_app_universitaria' created!</span>
+<span class="t-prompt">$ </span><span class="t-cmd">cd mi_app_universitaria</span>
+<span class="t-prompt">$ </span><span class="t-cmd">flutter run</span></pre>
+    </div>
+ 
+    <div class="two-col">
+      <div>
+        <div class="section-label">Archivo de entrada — lib/main.dart</div>
+        <div class="code-wrap">
+          <div class="code-bar">
+            <div class="dots"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div>
+            <span class="filename">lib/main.dart</span>
+            <button class="copy-btn" onclick="copyCode(this, 'code1')">Copiar</button>
+          </div>
+          <pre id="code1"><span class="k">import</span> <span class="s">'package:flutter/material.dart'</span><span class="p">;</span>
+ 
+<span class="k">void</span> <span class="n">main</span><span class="p">() {</span>
+  <span class="n">runApp</span><span class="p">(</span><span class="k">const</span> <span class="w">MyApp</span><span class="p">());</span>
+<span class="p">}</span>
+ 
+<span class="k">class</span> <span class="t">MyApp</span> <span class="k">extends</span> <span class="w">StatelessWidget</span> <span class="p">{</span>
+  <span class="k">const</span> <span class="n">MyApp</span><span class="p">({</span><span class="k">super</span><span class="p">.</span>key<span class="p">});</span>
+ 
+  <span class="p">@</span><span class="k">override</span>
+  <span class="t">Widget</span> <span class="n">build</span><span class="p">(</span><span class="t">BuildContext</span> context<span class="p">) {</span>
+    <span class="k">return</span> <span class="w">MaterialApp</span><span class="p">(</span>
+      title<span class="p">:</span> <span class="s">'Mi App Universitaria'</span><span class="p">,</span>
+      home<span class="p">:</span> <span class="w">Scaffold</span><span class="p">(</span>
+        appBar<span class="p">:</span> <span class="w">AppBar</span><span class="p">(</span>
+          title<span class="p">:</span> <span class="k">const</span> <span class="w">Text</span><span class="p">(</span><span class="s">'Inicio'</span><span class="p">),</span>
+        <span class="p">),</span>
+        body<span class="p">:</span> <span class="k">const</span> <span class="w">Center</span><span class="p">(</span>
+          child<span class="p">:</span> <span class="w">Text</span><span class="p">(</span><span class="s">'¡Hola, universitario!'</span><span class="p">),</span>
+        <span class="p">),</span>
+      <span class="p">),</span>
+    <span class="p">);</span>
+  <span class="p">}</span>
+<span class="p">}</span></pre>
+        </div>
+      </div>
+ 
+      <div>
+        <div class="section-label">Estructura del proyecto</div>
+        <div class="answer-block">
+          <div class="block-header"><div class="block-dot dot-blue"></div>Archivos clave generados</div>
+          <div class="block-body">
+            <div class="tree">
+              <div class="tree-node">📁 <span class="label">mi_app_universitaria/</span></div>
+              <div class="tree-indent">
+                <div class="tree-node">📁 <span class="label">lib/</span></div>
+                <div class="tree-indent">
+                  <div class="tree-node">📄 <span class="label3">main.dart</span> <span class="prop">← punto de entrada ✓</span></div>
+                </div>
+                <div class="tree-node">📄 <span class="label2">pubspec.yaml</span> <span class="prop">← dependencias</span></div>
+                <div class="tree-node">📁 <span style="color:var(--text-muted)">android/</span></div>
+                <div class="tree-node">📁 <span style="color:var(--text-muted)">ios/</span></div>
+                <div class="tree-node">📁 <span style="color:var(--text-muted)">test/</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="alert alert-success">
+          <div class="alert-icon">✅</div>
+          <div class="alert-content">
+            <strong>Punto de entrada principal</strong>
+            El archivo <code style="color:var(--accent-green)">lib/main.dart</code> siempre contiene la función <code>main()</code>, que es el primer código que ejecuta Dart al iniciar la app.
+          </div>
+        </div>
+ 
+        <div class="alert alert-info">
+          <div class="alert-icon">💡</div>
+          <div class="alert-content">
+            <strong>Comparación con Spring Boot</strong>
+            Igual que <code>@SpringBootApplication + main()</code> en Java, o <code>main.ts + bootstrapApplication()</code> en Angular, Flutter tiene su propio punto de arranque centralizado.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ═══ EJERCICIO 2 ═══ -->
+  <div class="exercise-panel" id="ex1">
+    <div class="ex-header">
+      <div class="ex-number">2</div>
+      <div>
+        <div class="ex-title">Tipos de datos Dart para una app de estudiantes</div>
+        <div class="ex-subtitle">
+          Se necesita almacenar: <strong style="color:var(--flutter-blue)">edad</strong>, 
+          <strong style="color:var(--dart-orange)">promedio ponderado</strong> y 
+          <strong style="color:var(--accent-green)">nombre completo</strong>. 
+          ¿Qué tipos son los más adecuados y por qué?
+        </div>
+      </div>
+    </div>
+ 
+    <div class="section-label">Tabla comparativa — Tipos de Dart</div>
+ 
+    <div class="answer-block">
+      <div class="block-header"><div class="block-dot dot-blue"></div>Elección de tipos</div>
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th>Campo</th>
+            <th>Tipo Dart</th>
+            <th>Por qué es el correcto</th>
+            <th>Equivalente Java</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pill pill-blue">edad</span></td>
+            <td class="td-type">int</td>
+            <td class="td-why">La edad es un número entero (no tiene decimales). Dart usa <code>int</code> de 64 bits.</td>
+            <td class="td-type">int / Integer</td>
+          </tr>
+          <tr>
+            <td><span class="pill pill-orange">promedio</span></td>
+            <td class="td-type">double</td>
+            <td class="td-why">El promedio ponderado puede ser 15.73, requiere punto decimal. <code>double</code> es de 64 bits IEEE 754.</td>
+            <td class="td-type">double / Double</td>
+          </tr>
+          <tr>
+            <td><span class="pill pill-green">nombre completo</span></td>
+            <td class="td-type">String</td>
+            <td class="td-why">Texto Unicode. Dart usa <code>String</code> inmutable, soporta interpolación con <code>$variable</code>.</td>
+            <td class="td-type">String</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+ 
+    <div class="two-col">
+      <div>
+        <div class="section-label">Código Dart — Modelo Estudiante</div>
+        <div class="code-wrap">
+          <div class="code-bar">
+            <div class="dots"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div>
+            <span class="filename">lib/models/estudiante.dart</span>
+            <button class="copy-btn" onclick="copyCode(this, 'code2')">Copiar</button>
+          </div>
+          <pre id="code2"><span class="k">class</span> <span class="t">Estudiante</span> <span class="p">{</span>
+  <span class="t">String</span> nombreCompleto<span class="p">;</span>  <span class="c">// texto</span>
+  <span class="t">int</span>    edad<span class="p">;</span>             <span class="c">// entero</span>
+  <span class="t">double</span> promedioPonderado<span class="p">;</span> <span class="c">// decimal</span>
+ 
+  <span class="n">Estudiante</span><span class="p">({</span>
+    <span class="k">required</span> <span class="k">this</span><span class="p">.</span>nombreCompleto<span class="p">,</span>
+    <span class="k">required</span> <span class="k">this</span><span class="p">.</span>edad<span class="p">,</span>
+    <span class="k">required</span> <span class="k">this</span><span class="p">.</span>promedioPonderado<span class="p">,</span>
+  <span class="p">});</span>
+ 
+  <span class="c">// Interpolación de Strings</span>
+  <span class="t">String</span> <span class="n">resumen</span><span class="p">() {</span>
+    <span class="k">return</span> <span class="s">'$nombreCompleto | </span>
+<span class="s">           Edad: $edad | </span>
+<span class="s">           Prom: $promedioPonderado'</span><span class="p">;</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+ 
+<span class="c">// Uso</span>
+<span class="k">void</span> <span class="n">main</span><span class="p">() {</span>
+  <span class="k">var</span> est <span class="p">=</span> <span class="t">Estudiante</span><span class="p">(</span>
+    nombreCompleto<span class="p">:</span> <span class="s">'Juan Pérez'</span><span class="p">,</span>
+    edad<span class="p">:</span> <span class="num">21</span><span class="p">,</span>
+    promedioPonderado<span class="p">:</span> <span class="num">15.73</span><span class="p">,</span>
+  <span class="p">);</span>
+  <span class="n">print</span><span class="p">(</span>est<span class="p">.</span><span class="n">resumen</span><span class="p">());</span>
+<span class="p">}</span></pre>
+        </div>
+      </div>
+ 
+      <div>
+        <div class="section-label">Tipos primitivos de Dart</div>
+        <div class="answer-block">
+          <div class="block-header"><div class="block-dot dot-orange"></div>Todos los tipos básicos</div>
+          <div class="block-body">
+            <div class="tree">
+              <div class="tree-node">🔵 <span class="label">int</span> <span class="prop">→ 18, 21, 100</span></div>
+              <div class="tree-node">🟠 <span class="label2">double</span> <span class="prop">→ 15.73, 3.14</span></div>
+              <div class="tree-node">🟢 <span class="label3">String</span> <span class="prop">→ 'Hola', "Juan"</span></div>
+              <div class="tree-node">🟣 <span style="color:var(--accent-purple)">bool</span> <span class="prop">→ true, false</span></div>
+              <div class="tree-node">🔴 <span style="color:var(--accent-red)">num</span> <span class="prop">→ int o double</span></div>
+              <div class="tree-node">⚪ <span style="color:var(--text-muted)">dynamic</span> <span class="prop">→ cualquier tipo</span></div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="alert alert-warn">
+          <div class="alert-icon">⚠️</div>
+          <div class="alert-content">
+            <strong>Null Safety en Dart</strong>
+            Por defecto los tipos son <em>non-nullable</em>. Si el campo puede ser nulo, usa <code style="color:var(--dart-orange)">String?</code>, <code>int?</code>, <code>double?</code> (con signo de interrogación).
+          </div>
+        </div>
+ 
+        <div class="alert alert-info">
+          <div class="alert-icon">💡</div>
+          <div class="alert-content">
+            <strong>vs. Java Spring Boot</strong>
+            En tu modelo JPA usas <code>String</code>, <code>int</code>/<code>Integer</code>, <code>Double</code>. Dart es muy similar pero integra Null Safety de manera nativa.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ═══ EJERCICIO 3 ═══ -->
+  <div class="exercise-panel" id="ex2">
+    <div class="ex-header">
+      <div class="ex-number">3</div>
+      <div>
+        <div class="ex-title">¿Qué hace main() y qué pasa si la eliminamos?</div>
+        <div class="ex-subtitle">
+          Un estudiante elimina <strong style="color:var(--flutter-blue)">main()</strong> de main.dart y luego intenta ejecutar la app. ¿Cuál es su rol y qué error se produce?
+        </div>
+      </div>
+    </div>
+ 
+    <div class="two-col">
+      <div>
+        <div class="section-label">✅ CON main() — Correcto</div>
+        <div class="code-wrap">
+          <div class="code-bar">
+            <div class="dots"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div>
+            <span class="filename">main.dart ✓</span>
+            <button class="copy-btn" onclick="copyCode(this, 'code3a')">Copiar</button>
+          </div>
+          <pre id="code3a"><span class="k">import</span> <span class="s">'package:flutter/material.dart'</span><span class="p">;</span>
+ 
+<span class="c">// ▶ Punto de entrada obligatorio</span>
+<span class="k">void</span> <span class="n">main</span><span class="p">() {</span>
+  <span class="n">runApp</span><span class="p">(</span><span class="k">const</span> <span class="w">MyApp</span><span class="p">());</span>
+<span class="p">}</span>
+ 
+<span class="k">class</span> <span class="t">MyApp</span> <span class="k">extends</span> <span class="w">StatelessWidget</span> <span class="p">{</span>
+  <span class="k">const</span> <span class="n">MyApp</span><span class="p">({</span><span class="k">super</span><span class="p">.</span>key<span class="p">});</span>
+  <span class="p">@</span><span class="k">override</span>
+  <span class="t">Widget</span> <span class="n">build</span><span class="p">(</span><span class="t">BuildContext</span> ctx<span class="p">) =></span>
+    <span class="k">const</span> <span class="w">MaterialApp</span><span class="p">(</span>home<span class="p">:</span> <span class="w">Text</span><span class="p">(</span><span class="s">'OK'</span><span class="p">));</span>
+<span class="p">}</span></pre>
+        </div>
+ 
+        <div class="alert alert-success">
+          <div class="alert-icon">✅</div>
+          <div class="alert-content">
+            <strong>La VM de Dart localiza main() y ejecuta runApp()</strong>
+            La app inicia correctamente, la UI se dibuja en pantalla.
+          </div>
+        </div>
+      </div>
+ 
+      <div>
+        <div class="section-label">❌ SIN main() — Error</div>
+        <div class="code-wrap">
+          <div class="code-bar">
+            <div class="dots"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div>
+            <span class="filename">main.dart ✗ — sin main()</span>
+          </div>
+          <pre><span class="k">import</span> <span class="s">'package:flutter/material.dart'</span><span class="p">;</span>
+ 
+<span class="c">// ✗ main() fue eliminada</span>
+ 
+<span class="k">class</span> <span class="t">MyApp</span> <span class="k">extends</span> <span class="w">StatelessWidget</span> <span class="p">{</span>
+  <span class="k">const</span> <span class="n">MyApp</span><span class="p">({</span><span class="k">super</span><span class="p">.</span>key<span class="p">});</span>
+  <span class="p">@</span><span class="k">override</span>
+  <span class="t">Widget</span> <span class="n">build</span><span class="p">(</span><span class="t">BuildContext</span> ctx<span class="p">) =></span>
+    <span class="k">const</span> <span class="w">MaterialApp</span><span class="p">(</span>home<span class="p">:</span> <span class="w">Text</span><span class="p">(</span><span class="s">'OK'</span><span class="p">));</span>
+<span class="p">}</span></pre>
+        </div>
+ 
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="dots"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div>
+            <span>flutter run — Error</span>
+          </div>
+          <pre><span class="t-err">Error: No 'main' method found.
+lib/main.dart:1:1
+  ╷
+1 │ import 'package:flutter/material.dart';
+  │ ^
+  ╵
+Dart entry point 'main' not found in
+'lib/main.dart'.</span></pre>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="section-label">Rol de main() — Resumen</div>
+    <div class="answer-block">
+      <div class="block-header"><div class="block-dot dot-blue"></div>¿Para qué sirve main()?</div>
+      <div class="block-body">
+        <p><strong>main()</strong> es el punto de entrada obligatorio de todo programa Dart/Flutter. La Dart VM busca específicamente esta función cuando inicia la ejecución; si no existe, la compilación o ejecución falla inmediatamente.</p>
+        <p>Su única responsabilidad en Flutter es llamar a <strong>runApp(widget)</strong>, que conecta el árbol de widgets con el motor de rendering de Flutter. Sin ella, ningún widget se dibuja nunca.</p>
+        <p>
+          <span class="pill pill-blue">Dart VM</span>
+          <span class="pill pill-orange">→ busca main()</span>
+          <span class="pill pill-green">→ ejecuta runApp()</span>
+          <span class="pill pill-purple">→ dibuja widgets</span>
+        </p>
+      </div>
+    </div>
+ 
+    <div class="alert alert-info">
+      <div class="alert-icon">💡</div>
+      <div class="alert-content">
+        <strong>Comparación con lo que ya conoces</strong>
+        En <strong>Spring Boot</strong>: <code>public static void main(String[] args)</code>. En <strong>Angular</strong>: <code>platformBrowserDynamic().bootstrapModule(AppModule)</code> en main.ts. Flutter sigue el mismo patrón: hay siempre UN único punto de arranque.
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ═══ EJERCICIO 4 ═══ -->
+  <div class="exercise-panel" id="ex3">
+    <div class="ex-header">
+      <div class="ex-number">4</div>
+      <div>
+        <div class="ex-title">¿Para qué sirve runApp() y qué pasa si no se llama?</div>
+        <div class="ex-subtitle">
+          Un alumno escribe widgets pero olvida <strong style="color:var(--flutter-blue)">runApp()</strong>. ¿Cuál es su función y qué sucede si la app no la ejecuta?
+        </div>
+      </div>
+    </div>
+ 
+    <div class="two-col">
+      <div>
+        <div class="section-label">Código — Con runApp() ✅</div>
+        <div class="code-wrap">
+          <div class="code-bar">
+            <div class="dots"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div>
+            <span class="filename">main.dart</span>
+            <button class="copy-btn" onclick="copyCode(this, 'code4a')">Copiar</button>
+          </div>
+          <pre id="code4a"><span class="k">import</span> <span class="s">'package:flutter/material.dart'</span><span class="p">;</span>
+ 
+<span class="k">void</span> <span class="n">main</span><span class="p">() {</span>
+  <span class="c">// runApp conecta el widget raíz</span>
+  <span class="c">// con el motor de Flutter</span>
+  <span class="n">runApp</span><span class="p">(</span><span class="k">const</span> <span class="w">MaterialApp</span><span class="p">(</span>
+    home<span class="p">:</span> <span class="w">Scaffold</span><span class="p">(</span>
+      appBar<span class="p">:</span> <span class="w">AppBar</span><span class="p">(</span>
+        title<span class="p">:</span> <span class="w">Text</span><span class="p">(</span><span class="s">'Mi App'</span><span class="p">),</span>
+      <span class="p">),</span>
+      body<span class="p">:</span> <span class="w">Center</span><span class="p">(</span>
+        child<span class="p">:</span> <span class="w">Text</span><span class="p">(</span><span class="s">'Hola Flutter!'</span><span class="p">),</span>
+      <span class="p">),</span>
+    <span class="p">),</span>
+  <span class="p">));</span>
+<span class="p">}</span></pre>
+        </div>
+ 
+        <div class="alert alert-success">
+          <div class="alert-icon">✅</div>
+          <div class="alert-content">
+            <strong>Resultado</strong>
+            La pantalla del dispositivo muestra la UI. El árbol de widgets se adjunta al sistema de rendering y el motor dibuja los frames.
+          </div>
+        </div>
+      </div>
+ 
+      <div>
+        <div class="section-label">Sin runApp() ❌ — Pantalla vacía</div>
+        <div class="code-wrap">
+          <div class="code-bar">
+            <div class="dots"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div>
+            <span class="filename">main.dart — sin runApp()</span>
+          </div>
+          <pre><span class="k">import</span> <span class="s">'package:flutter/material.dart'</span><span class="p">;</span>
+ 
+<span class="k">void</span> <span class="n">main</span><span class="p">() {</span>
+  <span class="c">// ✗ Creamos widgets pero no</span>
+  <span class="c">// los conectamos al motor</span>
+  <span class="k">final</span> app <span class="p">=</span> <span class="k">const</span> <span class="w">MaterialApp</span><span class="p">(</span>
+    home<span class="p">:</span> <span class="w">Text</span><span class="p">(</span><span class="s">'Invisible'</span><span class="p">),</span>
+  <span class="p">);</span>
+  <span class="c">// runApp(app); ← olvidado!</span>
+<span class="p">}</span></pre>
+        </div>
+ 
+        <div class="alert alert-danger">
+          <div class="alert-icon">❌</div>
+          <div class="alert-content">
+            <strong>Resultado</strong>
+            La app compila y se abre, pero la pantalla queda completamente <strong>negra/vacía</strong>. Los widgets existen en memoria pero nunca se pintan porque no se conectaron al motor gráfico.
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="section-label">¿Qué hace runApp() internamente?</div>
+    <div class="answer-block">
+      <div class="block-header"><div class="block-dot dot-purple"></div>Flujo interno de runApp()</div>
+      <div class="block-body">
+        <div class="steps" style="margin-bottom:0">
+          <div class="step done"><div class="step-num">✓</div><div class="step-label">Inicializa WidgetsFlutterBinding</div></div>
+          <div class="step done"><div class="step-num">✓</div><div class="step-label">Adjunta el widget raíz</div></div>
+          <div class="step done"><div class="step-num">✓</div><div class="step-label">Dispara el primer build()</div></div>
+          <div class="step done"><div class="step-num">✓</div><div class="step-label">Inicia el render loop</div></div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="alert alert-info" style="margin-top:16px">
+      <div class="alert-icon">💡</div>
+      <div class="alert-content">
+        <strong>runApp() es como bootstrapApplication() en Angular</strong>
+        En Angular, llamar a <code>bootstrapApplication(AppComponent)</code> conecta el componente raíz con el DOM. En Flutter, <code>runApp(widget)</code> conecta el widget raíz con el canvas del dispositivo. Sin esa llamada, nada aparece.
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ═══ EJERCICIO 5 ═══ -->
+  <div class="exercise-panel" id="ex4">
+    <div class="ex-header">
+      <div class="ex-number">5</div>
+      <div>
+        <div class="ex-title">Scaffold y AppBar — Estructura visual básica</div>
+        <div class="ex-subtitle">
+          Un estudiante usa solo widgets <strong style="color:var(--flutter-blue)">Text</strong> y no logra mostrar barra de título ni organizar la pantalla. ¿Qué widget da la estructura visual y cuál muestra el título?
+        </div>
+      </div>
+    </div>
+ 
+    <div class="two-col">
+      <div>
+        <div class="section-label">Código completo con Scaffold</div>
+        <div class="code-wrap">
+          <div class="code-bar">
+            <div class="dots"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div>
+            <span class="filename">lib/main.dart</span>
+            <button class="copy-btn" onclick="copyCode(this, 'code5')">Copiar</button>
+          </div>
+          <pre id="code5"><span class="k">import</span> <span class="s">'package:flutter/material.dart'</span><span class="p">;</span>
+ 
+<span class="k">void</span> <span class="n">main</span><span class="p">() =></span> <span class="n">runApp</span><span class="p">(</span><span class="k">const</span> <span class="w">MyApp</span><span class="p">());</span>
+ 
+<span class="k">class</span> <span class="t">MyApp</span> <span class="k">extends</span> <span class="w">StatelessWidget</span> <span class="p">{</span>
+  <span class="k">const</span> <span class="n">MyApp</span><span class="p">({</span><span class="k">super</span><span class="p">.</span>key<span class="p">});</span>
+ 
+  <span class="p">@</span><span class="k">override</span>
+  <span class="t">Widget</span> <span class="n">build</span><span class="p">(</span><span class="t">BuildContext</span> context<span class="p">) {</span>
+    <span class="k">return</span> <span class="w">MaterialApp</span><span class="p">(</span>
+      title<span class="p">:</span> <span class="s">'Mi App'</span><span class="p">,</span>
+      <span class="c">// ① Scaffold = estructura completa</span>
+      home<span class="p">:</span> <span class="w">Scaffold</span><span class="p">(</span>
+        <span class="c">// ② AppBar = barra superior</span>
+        appBar<span class="p">:</span> <span class="w">AppBar</span><span class="p">(</span>
+          title<span class="p">:</span> <span class="k">const</span> <span class="w">Text</span><span class="p">(</span>
+            <span class="s">'Registro de Estudiantes'</span>
+          <span class="p">),</span>
+          backgroundColor<span class="p">:</span> <span class="t">Colors</span><span class="p">.</span>blue<span class="p">[</span><span class="num">800</span><span class="p">],</span>
+        <span class="p">),</span>
+        <span class="c">// ③ body = contenido principal</span>
+        body<span class="p">:</span> <span class="k">const</span> <span class="w">Center</span><span class="p">(</span>
+          child<span class="p">:</span> <span class="w">Column</span><span class="p">(</span>
+            mainAxisAlignment<span class="p">:</span>
+              <span class="t">MainAxisAlignment</span><span class="p">.</span>center<span class="p">,</span>
+            children<span class="p">:</span> <span class="p">[</span>
+              <span class="w">Text</span><span class="p">(</span><span class="s">'Juan Pérez'</span><span class="p">,</span>
+                style<span class="p">:</span> <span class="t">TextStyle</span><span class="p">(</span>fontSize<span class="p">:</span> <span class="num">20</span><span class="p">)),</span>
+              <span class="w">Text</span><span class="p">(</span><span class="s">'Edad: 21 | Prom: 15.73'</span><span class="p">),</span>
+            <span class="p">],</span>
+          <span class="p">),</span>
+        <span class="p">),</span>
+        <span class="c">// ④ FAB — opcional</span>
+        floatingActionButton<span class="p">:</span>
+          <span class="w">FloatingActionButton</span><span class="p">(</span>
+            onPressed<span class="p">: () {},</span>
+            child<span class="p">:</span> <span class="k">const</span> <span class="w">Icon</span><span class="p">(</span><span class="t">Icons</span><span class="p">.</span>add<span class="p">),</span>
+          <span class="p">),</span>
+      <span class="p">),</span>
+    <span class="p">);</span>
+  <span class="p">}</span>
+<span class="p">}</span></pre>
+        </div>
+      </div>
+ 
+      <div>
+        <div class="section-label">Vista previa — Pantalla Flutter</div>
+ 
+        <div class="phone-mockup">
+          <div class="phone-appbar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <span>Registro de Estudiantes</span>
+          </div>
+          <div class="phone-body" style="min-height:180px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px">
+            <p style="font-size:18px; font-weight:700; color:var(--text-primary)">Juan Pérez</p>
+            <p>Edad: 21 | Prom: 15.73</p>
+          </div>
+          <div style="display:flex; justify-content:flex-end; padding:12px">
+            <div style="width:40px;height:40px;background:#1565C0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:20px;font-weight:300">+</div>
+          </div>
+        </div>
+ 
+        <div class="section-label" style="margin-top:20px">Árbol de widgets — Scaffold</div>
+ 
+        <div class="answer-block">
+          <div class="block-header"><div class="block-dot dot-blue"></div>Estructura visual</div>
+          <div class="block-body">
+            <div class="scaffold-box" style="padding:28px 8px 8px">
+              <div class="scaffold-label" style="color:var(--flutter-blue)">Scaffold</div>
+              <div class="scaffold-appbar">
+                <span style="font-size:12px; opacity:0.7">☰</span>
+                <span style="font-size:13px">AppBar → title: Text('...')</span>
+              </div>
+              <div class="scaffold-body">body: Center → Column → [Text, Text]</div>
+              <div style="padding:8px; text-align:right">
+                <span style="background:#1565C0; color:white; border-radius:20px; padding:4px 12px; font-size:12px">FAB → Icon(add)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="alert alert-success">
+          <div class="alert-icon">✅</div>
+          <div class="alert-content">
+            <strong>Scaffold = la "plantilla" de pantalla</strong>
+            Provee slots predefinidos: <code>appBar</code>, <code>body</code>, <code>drawer</code>, <code>bottomNavigationBar</code>, <code>floatingActionButton</code>.
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="section-label">Partes del Scaffold — Resumen</div>
+    <div class="answer-block">
+      <div class="block-header"><div class="block-dot dot-green"></div>Propiedades principales</div>
+      <table class="cmp-table">
+        <thead>
+          <tr><th>Propiedad</th><th>Widget típico</th><th>Función</th><th>Obligatorio</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-type">appBar</td>
+            <td><span class="pill pill-blue">AppBar</span></td>
+            <td class="td-why">Barra superior con título, íconos y acciones</td>
+            <td style="color:var(--text-muted)">No</td>
+          </tr>
+          <tr>
+            <td class="td-type">body</td>
+            <td><span class="pill pill-green">cualquier Widget</span></td>
+            <td class="td-why">Área de contenido principal de la pantalla</td>
+            <td style="color:var(--text-muted)">No</td>
+          </tr>
+          <tr>
+            <td class="td-type">floatingActionButton</td>
+            <td><span class="pill pill-orange">FloatingActionButton</span></td>
+            <td class="td-why">Botón de acción flotante (esquina inferior)</td>
+            <td style="color:var(--text-muted)">No</td>
+          </tr>
+          <tr>
+            <td class="td-type">drawer</td>
+            <td><span class="pill pill-purple">Drawer</span></td>
+            <td class="td-why">Menú lateral deslizable (hamburger menu)</td>
+            <td style="color:var(--text-muted)">No</td>
+          </tr>
+          <tr>
+            <td class="td-type">bottomNavigationBar</td>
+            <td><span class="pill pill-red">BottomNavigationBar</span></td>
+            <td class="td-why">Navegación inferior entre secciones</td>
+            <td style="color:var(--text-muted)">No</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+ 
+</div><!-- /container -->
+ 
+<script>
+  function show(idx, btn) {
+    document.querySelectorAll('.exercise-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById('ex' + idx).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+ 
+  function copyCode(btn, id) {
+    const el = document.getElementById(id);
+    const text = el.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '¡Copiado!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copiar';
+        btn.classList.remove('copied');
+      }, 1800);
+    });
+  }
+</script>
+</body>
+</html>
